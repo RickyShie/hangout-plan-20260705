@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7/5(日) のんびりお散歩プラン</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f9f9f9;
+            --text-color: #4a4a4a;
+            --card-bg: #ffffff;
+            
+            /* Shimokitazawa Theme */
+            --shimo-main: #6fb98f;
+            --shimo-accent: #ff9a76;
+            --shimo-bg: #f7f9f6;
+            
+            /* Jiyugaoka Theme */
+            --jiyu-main: #d49a89;
+            --jiyu-accent: #c9b037;
+            --jiyu-bg: #fcf8f5;
+            
+            /* Default active theme */
+            --active-main: var(--shimo-main);
+            --active-accent: var(--shimo-accent);
+            --active-bg: var(--shimo-bg);
+        }
+        
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background-color: var(--active-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.5s ease;
+        }
+
+        /* ----- Tabs ----- */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-family: inherit;
+            font-weight: 700;
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .tab-button.active[data-target="shimokitazawa"] {
+            color: var(--shimo-main);
+            border-bottom-color: var(--shimo-main);
+        }
+
+        .tab-button.active[data-target="jiyugaoka"] {
+            color: var(--jiyu-main);
+            border-bottom-color: var(--jiyu-main);
+        }
+
+        /* ----- Header ----- */
+        header {
+            background-color: var(--active-main);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem 4rem;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: background-color 0.5s ease;
+        }
+        h1 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+        .date {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        /* ----- Content Areas ----- */
+        .container {
+            max-width: 600px;
+            margin: -3rem auto 2rem;
+            padding: 0 1rem;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-box {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            border: 2px dashed #eee;
+            transition: border-color 0.5s ease;
+        }
+        
+        /* Dynamic border colors for intro box based on active tab via JS class toggle, or we can use specific selectors */
+        #shimokitazawa .intro-box { border-color: #e2e8e4; }
+        #jiyugaoka .intro-box { border-color: #f1e4df; }
+
+        /* ----- Timeline ----- */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #eee;
+            border-radius: 2px;
+        }
+        
+        #shimokitazawa .timeline::before { background-color: #d8e8de; }
+        #jiyugaoka .timeline::before { background-color: #f1e4df; }
+
+        .event {
+            position: relative;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        .event:hover {
+            transform: translateY(-3px);
+        }
+        .event::before {
+            content: '';
+            position: absolute;
+            left: -2.45rem;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            background-color: var(--active-accent);
+            border-radius: 50%;
+            border: 4px solid var(--active-bg);
+            transition: background-color 0.5s ease, border-color 0.5s ease;
+        }
+        
+        .time {
+            color: var(--active-accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.5s ease;
+        }
+        .title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--active-main);
+            transition: color 0.5s ease;
+        }
+        .desc {
+            font-size: 0.95rem;
+            color: #666;
+        }
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+        <button class="tab-button active" data-target="shimokitazawa">🌿 下北沢</button>
+        <button class="tab-button" data-target="jiyugaoka">☕️ 自由が丘</button>
+    </nav>
+
+    <!-- Dynamic Header -->
+    <header id="main-header">
+        <div class="date">7月5日 (日曜日)</div>
+        <h1 id="header-title">下北沢でのんびり<br>お散歩プラン</h1>
+    </header>
+
+    <div class="container">
+        
+        <!-- Shimokitazawa Content -->
+        <div id="shimokitazawa" class="tab-content active">
+            <div class="intro-box">
+                <p>りおちゃんへ😊<br>
+                今度の日曜日は、最近きれいにリニューアルされて歩きやすい「下北沢」で、1日ゆっくり遊ぶのはどうかな？<br>予算も抑えめで、風を感じながらのんびりできるコースだよ！</p>
+            </div>
+
+            <div class="timeline">
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2.25v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm4 0V6h5v4h-5zm1 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                        待ち合わせ
+                    </div>
+                    <div class="title">下北沢駅で合流</div>
+                    <div class="desc">お互いの家から電車で約40〜50分。<br>シモキタエキウエなど駅周辺からすでにおしゃれ！</div>
+                </div>
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+                        ランチ
+                    </div>
+                    <div class="title">BONUS TRACKでご飯</div>
+                    <div class="desc">緑あふれる遊歩道にある、長屋のような新しい商店街。コロッケやサンドイッチを買って、屋外の共用テラス席で風を感じながらゆっくりご飯！予算も抑えられます🥪</div>
+                </div>
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                        お散歩
+                    </div>
+                    <div class="title">「reload」を探索</div>
+                    <div class="desc">真っ白な迷路のような、すごくスタイリッシュな商業施設。歩いているだけで非日常感があって楽しい！香水屋さんやおしゃれなカフェをウィンドウショッピング📸</div>
+                </div>
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .89 2 2H10c0-1.11.89-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg>
+                        お買い物
+                    </div>
+                    <div class="title">雑貨＆古着屋さん巡り</div>
+                    <div class="desc">シモキタらしい可愛い雑貨や、面白い古着を「これどう？笑」と言いながら見て回る時間。買わなくても十分楽しいです👗</div>
+                </div>
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        ひと休み
+                    </div>
+                    <div class="title">まったりカフェ休憩</div>
+                    <div class="desc">たくさん歩いたら、駅近くのカフェで今日撮った写真を見返しながらのんびり☕️ お疲れ様でした！</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jiyugaoka Content -->
+        <div id="jiyugaoka" class="tab-content">
+            <div class="intro-box">
+                <p>りおちゃんへ😊<br>
+                今度の日曜日は、ヨーロッパみたいな綺麗な街並みが広がる「自由が丘」はどうかな？<br>素敵なインテリアや雑貨を見ながら、1日ゆっくり優雅にお散歩できるコースだよ！</p>
+            </div>
+
+            <div class="timeline">
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2.25v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm4 0V6h5v4h-5zm1 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                        待ち合わせ
+                    </div>
+                    <div class="title">自由が丘駅で合流</div>
+                    <div class="desc">お互いの家から電車で約40〜50分。<br>駅を出た瞬間から、上品でゆったりした空気が流れてるよ！</div>
+                </div>
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+                        ランチ
+                    </div>
+                    <div class="title">トレインチ付近でご飯</div>
+                    <div class="desc">緑に囲まれたオープンエアの施設「トレインチ」周辺でお昼ご飯。外のベンチもたくさんあるから、気候が良ければテイクアウトして食べるのもあり🥐</div>
+                </div>
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M19.5 9.5c-1.03 0-1.9.62-2.29 1.5h-1.42c-.39-.88-1.26-1.5-2.29-1.5s-1.9.62-2.29 1.5H9.79c-.39-.88-1.26-1.5-2.29-1.5s-1.9.62-2.29 1.5H3.5C2.67 11 2 11.67 2 12.5S2.67 14 3.5 14h17c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5h-1.71zM2 16h20v2H2v-2z"/></svg>
+                        お散歩
+                    </div>
+                    <div class="title">「ラ・ヴィータ」でベネチア気分</div>
+                    <div class="desc">自由が丘のベニスと呼ばれるスポット。レンガ造りの洋館や本物のゴンドラがあって、無料でヨーロッパ旅行みたいな可愛い写真が撮れるよ📸</div>
+                </div>
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .89 2 2H10c0-1.11.89-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg>
+                        お買い物
+                    </div>
+                    <div class="title">ライフスタイル雑貨屋巡り</div>
+                    <div class="desc">「TODAY'S SPECIAL」や「IDÉE SHOP」などの大型店で、おしゃれなインテリアや食器をウィンドウショッピング。「こういう部屋に住みたいね！」って話すだけで楽しい🛋️</div>
+                </div>
+                <div class="event">
+                    <div class="time">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        ひと休み
+                    </div>
+                    <div class="title">優雅なティータイム</div>
+                    <div class="desc">スイーツの街でもあるから、最後は綺麗なカフェで紅茶とデザートを食べながらゆっくりおしゃべり🍰 お疲れ様でした！</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <footer>
+        <p>上のタブでプランを切り替えられるよ！<br>どっちの街の雰囲気が好きか教えてね✨</p>
+    </footer>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const headerTitle = document.getElementById('header-title');
+        
+        // Setup titles
+        const titles = {
+            'shimokitazawa': '下北沢でのんびり<br>お散歩プラン',
+            'jiyugaoka': '自由が丘 上品＆のんびり<br>リラックスプラン'
+        };
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                const targetId = button.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+                
+                // Update CSS variables for theme switching
+                const root = document.documentElement;
+                if (targetId === 'shimokitazawa') {
+                    root.style.setProperty('--active-main', 'var(--shimo-main)');
+                    root.style.setProperty('--active-accent', 'var(--shimo-accent)');
+                    root.style.setProperty('--active-bg', 'var(--shimo-bg)');
+                } else {
+                    root.style.setProperty('--active-main', 'var(--jiyu-main)');
+                    root.style.setProperty('--active-accent', 'var(--jiyu-accent)');
+                    root.style.setProperty('--active-bg', 'var(--jiyu-bg)');
+                }
+                
+                // Update header title
+                headerTitle.innerHTML = titles[targetId];
+            });
+        });
+    </script>
+</body>
+</html>
