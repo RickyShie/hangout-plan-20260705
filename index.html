@@ -48,20 +48,20 @@
             z-index: 200;
         }
         .lang-toggle button {
-            background: rgba(255, 255, 255, 0.25);
-            border: 2px solid rgba(255, 255, 255, 0.6);
-            color: white;
+            background: white;
+            border: 2px solid var(--active-main);
+            color: var(--active-main);
             padding: 0.4rem 1rem;
             border-radius: 20px;
             cursor: pointer;
             font-weight: 700;
             font-size: 0.9rem;
-            backdrop-filter: blur(4px);
             transition: all 0.3s ease;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
         .lang-toggle button:hover {
-            background: rgba(255, 255, 255, 0.4);
+            background: var(--active-main);
+            color: white;
             transform: translateY(-2px);
         }
 
